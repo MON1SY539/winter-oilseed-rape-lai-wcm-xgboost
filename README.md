@@ -36,7 +36,7 @@ python scripts/03_feature_importance.py --model results/xgb/xgboost_final.json -
 Full data-column definitions, settings and limitations are in the extended documentation of the authors' working release. Key definitions:
 
 - WCM: `RVI = 4*VH/(VH+VV)` on linear intensities; `tau2=exp(-2*B*LAI/cos(theta))`; `sigma_total=RVI*A*LAI*cos(theta)*(1-tau2)+(1-RVI)*(C*sm+D)*tau2`; simulations are compared with dB observations. Defaults: NP=60, G=500, F=0.7, CR=0.9, 10 runs per subset/polarization, A,B in [0.001,0.2], C,D in [0,1].
-- XGBoost: outer 70:30 split stratified by stage × LAI class (seed 42), Optuna TPE 200 trials, mean RMSE over stratified five-fold CV on outer training only, final refit then single raw-prediction evaluation. No stretching/clipping, no synthetic target, no test-set early stopping.
+- XGBoost: outer 70:30 split stratified by stage × LAI class (seed 42), Optuna TPE 200 trials, mean RMSE over stratified five-fold CV on outer training only, final refit then single raw-prediction evaluation. 
 - Importance: `booster.get_score(importance_type="gain")`, normalized by total gain; zero for features never used in a split.
 
 ## Data and limitations
